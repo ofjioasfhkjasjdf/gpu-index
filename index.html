@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Каталог видеокарт NVIDIA: характеристики, оценки и сравнение моделей."
+    />
+    <meta name="theme-color" content="#080b09" />
+
+    <title>GPU Atlas — каталог видеокарт NVIDIA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">G</span>
+        <span>GPU<span class="green">Atlas</span></span>
+      </a>
+
+      <nav>
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О проекте</a>
+      </nav>
+
+      <span class="top-note">NVIDIA GPU DATABASE</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse"></span>
+            БАЗА ВИДЕОКАРТ NVIDIA
+          </div>
+
+          <h1>
+            Найди свою<br />
+            <span class="gradient-text">мощность.</span>
+          </h1>
+
+          <p>
+            Подробный каталог видеокарт NVIDIA — характеристики, оценки и
+            сравнение поколений в одном месте.
+          </p>
+
+          <a class="hero-button" href="#catalog">
+            Открыть каталог <span>↘</span>
+          </a>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+
+          <div class="chip">
+            <div class="chip-inner">
+              <span>GPU</span>
+              <strong>NVIDIA</strong>
+              <small>GEFORCE</small>
+            </div>
+          </div>
+
+          <div class="visual-tag tag-top">47 моделей</div>
+          <div class="visual-tag tag-bottom">BLACK · GREEN · POWER</div>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong>47</strong>
+            <span>видеокарт</span>
+          </div>
+
+          <div>
+            <strong>5</strong>
+            <span>показателей</span>
+          </div>
+
+          <div>
+            <strong>3</strong>
+            <span>поколения и более</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">БИБЛИОТЕКА GPU</div>
+
+            <h2>Каталог <span class="green">видеокарт</span></h2>
+          </div>
+
+          <span class="count-label" id="resultCount"> 47 моделей </span>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-wrap">
+            <span>⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Поиск видеокарты..."
+              autocomplete="off"
+            />
+          </label>
+
+          <select id="generationFilter" aria-label="Поколение">
+            <option value="all">Все поколения</option>
+            <option value="RTX">RTX</option>
+            <option value="GTX">GTX</option>
+          </select>
+
+          <select id="sortSelect" aria-label="Сортировка">
+            <option value="default">Исходный рейтинг</option>
+            <option value="score">Общая оценка: выше</option>
+            <option value="score-low">Общая оценка: ниже</option>
+            <option value="vram">Видеопамять: больше</option>
+            <option value="tdp">Энергопотребление: меньше</option>
+          </select>
+        </div>
+
+        <div class="catalog-grid" id="gpuGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          Ничего не найдено. Попробуй изменить запрос или фильтр.
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="eyebrow">О ПРОЕКТЕ</div>
+
+        <h2>
+          Характеристики —
+          <span class="green">по делу.</span>
+        </h2>
+
+        <p>
+          GPU Atlas — независимый каталог для удобного знакомства с
+          видеокартами. Оценки представлены как справочные пользовательские
+          показатели, а характеристики собраны в едином формате.
+        </p>
+
+        <div class="about-line"></div>
+
+        <small>
+          Проект не связан с NVIDIA Corporation. NVIDIA и GeForce — товарные
+          знаки соответствующих владельцев.
+        </small>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#">
+        <span class="brand-mark">G</span>
+        <span>GPU<span class="green">Atlas</span></span>
+      </a>
+
+      <span>Сделано с интересом к железу.</span>
+    </footer>
+
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button class="modal-close" id="modalClose" aria-label="Закрыть">
+          ×
+        </button>
+
+        <div id="modalContent"></div>
+      </section>
+    </div>
+  </body>
+</html>
